@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Pages with a dark hero ask for the light-on-dark header. */
+  dark?: boolean;
+}
+const { title, description = 'Search thousands of plants and learn how they like to grow.', dark = false } = Astro.props;
+const fullTitle = title ? `${title} · Talk Plant To Me` : 'Talk Plant To Me';
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f3d24" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class:list={['site-header', { dark }]}>
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 50V30M32 34c-8 0-13-6-13-14 8 0 13 6 13 14Zm0-4c0-8 5-14 13-14 0 8-5 14-13 14Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Talk Plant To Me
+        </a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+          <a href="/#browse">Browse</a>
+          <a href="/about" aria-current={path === '/about' ? 'page' : undefined}>About</a>
+        </nav>
+        <a class="btn small" href="https://jackiecalapristi.com/side-quests/">More side quests</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>
+          🪴 Made by <a href="https://jackiecalapristi.com">Jackie Calapristi</a> for every plant parent, especially my mom.
+        </p>
+        <p>
+          Plant data from <a href="https://trefle.io">Trefle</a> ·
+          <a href="https://github.com/JackieCalapristi/Talk-Plant-To-Me">Source on GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    color: var(--forest);
+    border-bottom: 1px solid var(--line);
+    background: var(--mint);
+  }
+  .site-header.dark {
+    color: #fff;
+    background: var(--forest);
+    border-bottom-color: rgb(255 255 255 / 0.1);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .brand svg { width: 34px; height: 34px; color: var(--moss); }
+  .dark .brand svg { color: var(--lime); }
+  nav {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline: auto;
+  }
+  nav a {
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 1.5px solid transparent;
+  }
+  nav a:hover { border-color: currentColor; }
+  nav a[aria-current='page'] { border-color: currentColor; font-weight: 650; }
+  .btn.small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; gap: 0.75rem; }
+    nav { order: 3; margin: 0; width: 100%; }
+    .btn.small { margin-left: auto; }
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    background: var(--forest);
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.95rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+  }
+  .foot p { margin: 0; }
+  .foot a { color: var(--lime); }
+</style>

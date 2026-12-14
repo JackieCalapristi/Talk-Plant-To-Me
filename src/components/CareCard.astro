@@ -1,0 +1,56 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  value: string;
+  /** Trefle's 0–10 scale, drawn as a meter when given. */
+  level?: number;
+}
+const { icon, title, value, level } = Astro.props;
+---
+
+<div class="care-card">
+  <span class="icon" aria-hidden="true">{icon}</span>
+  <p class="title">{title}</p>
+  <p class="value">{value}</p>
+  {
+    level != null && (
+      <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow={level} aria-label={`${title}: ${level} out of 10`}>
+        {Array.from({ length: 10 }, (_, i) => <span class:list={{ on: i < level }} />)}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .care-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    min-height: 170px;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--mint-2);
+    font-size: 1.3rem;
+    margin-bottom: 0.9rem;
+  }
+  .title { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .value {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .meter { display: flex; gap: 3px; margin-top: auto; padding-top: 1rem; }
+  .meter span { flex: 1; height: 7px; border-radius: 4px; background: var(--mint-2); }
+  .meter span.on { background: var(--moss); }
+</style>

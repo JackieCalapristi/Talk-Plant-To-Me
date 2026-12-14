@@ -1,0 +1,70 @@
+---
+import PlantCard from './PlantCard.astro';
+import type { Page, PlantSummary } from '../lib/trefle';
+
+interface Props {
+  page: Page<PlantSummary>;
+  /** URL of the next page; the "Show more" link works without JavaScript too. */
+  nextHref?: string;
+}
+const { page, nextHref } = Astro.props;
+---
+
+<div class="plant-grid-wrap" data-plant-grid>
+  <ul class="grid" data-items>
+    {page.data.map((p) => <PlantCard plant={p} />)}
+  </ul>
+  {
+    page.hasNext && nextHref && (
+      <p class="more">
+        <a class="btn" href={nextHref} data-more>
+          Show more plants <span class="arrow">→</span>
+        </a>
+      </p>
+    )
+  }
+</div>
+
+<script>
+  // Progressive "Show more": fetch the next page's HTML and append its cards in place.
+  document.addEventListener('click', async (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-more]');
+    if (!link) return;
+    e.preventDefault();
+    const wrap = link.closest('[data-plant-grid]')!;
+    const list = wrap.querySelector('[data-items]')!;
+    link.setAttribute('aria-busy', 'true');
+    link.firstChild!.textContent = 'Digging up more… ';
+    try {
+      const html = await (await fetch(link.href)).text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const next = doc.querySelector('[data-plant-grid]');
+      if (!next) throw new Error('No grid');
+      const firstNew = next.querySelector('[data-items] > li');
+      list.append(...next.querySelectorAll('[data-items] > li'));
+      const nextLink = next.querySelector<HTMLAnchorElement>('[data-more]');
+      if (nextLink) {
+        link.href = nextLink.href;
+        link.firstChild!.textContent = 'Show more plants ';
+        link.removeAttribute('aria-busy');
+      } else {
+        link.closest('.more')!.remove();
+      }
+      firstNew?.querySelector('a')?.focus({ preventScroll: true });
+    } catch {
+      window.location.href = link.href;
+    }
+  });
+</script>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .more { margin-top: 2.5rem; text-align: center; }
+</style>
