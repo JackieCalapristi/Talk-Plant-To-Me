@@ -13,7 +13,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/netlify": "^6.6.5",
+    "@astrojs/netlify": "^8.2.4",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "astro": "^5.18.2"
