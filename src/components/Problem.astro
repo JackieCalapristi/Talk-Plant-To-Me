@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  emoji?: string;
+}
+const { title, emoji = '🥀' } = Astro.props;
+---
+
+<section class="problem wrap">
+  <span class="emoji" aria-hidden="true">{emoji}</span>
+  <h2>{title}</h2>
+  <p><slot /></p>
+</section>
+
+<style>
+  .problem {
+    text-align: center;
+    padding-block: 5rem;
+    max-width: 640px;
+  }
+  .emoji { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+  p { color: var(--ink-soft); }
+  p :global(a) { color: var(--moss); font-weight: 600; }
+  p :global(code) { background: var(--mint-2); padding: 0.1em 0.4em; border-radius: 6px; }
+</style>

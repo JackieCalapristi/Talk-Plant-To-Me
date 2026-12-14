@@ -1,0 +1,91 @@
+---
+import { displayName, sized, type PlantSummary } from '../lib/trefle';
+
+interface Props {
+  plant: PlantSummary;
+}
+const { plant } = Astro.props;
+const name = displayName(plant);
+---
+
+<li class="card">
+  <a href={`/plants/${plant.slug}`}>
+    <div class="photo">
+      {
+        plant.image_url ? (
+          <img src={sized(plant.image_url, 'm')} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        ) : (
+          <span class="no-photo" aria-hidden="true">🌿</span>
+        )
+      }
+      {plant.family && <span class="pill family">{plant.family}</span>}
+    </div>
+    <div class="body">
+      <h3>{name}</h3>
+      {name !== plant.scientific_name && <p class="sci">{plant.scientific_name}</p>}
+    </div>
+    <span class="go" aria-hidden="true">↗</span>
+  </a>
+</li>
+
+<style>
+  .card a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0.6rem;
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    text-decoration: none;
+    box-shadow: 0 1px 0 var(--line);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgb(15 61 36 / 0.12);
+  }
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--mint-2);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .card a:hover img { transform: scale(1.05); }
+  .no-photo {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 3rem;
+  }
+  .family {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+  }
+  .body { padding: 0.9rem 0.5rem 0.4rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 0.2rem; padding-right: 2rem; }
+  .sci { margin: 0; font-style: italic; color: var(--ink-soft); font-size: 0.93rem; }
+  .go {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--lime);
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+  }
+  .card a:hover .go { transform: rotate(45deg); }
+</style>

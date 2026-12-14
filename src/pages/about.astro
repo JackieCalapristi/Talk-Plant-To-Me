@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+export const prerender = true;
+---
+
+<Base title="About" description="Why I built Talk Plant To Me, and how to read a plant's care sheet.">
+  <section class="wrap about">
+    <p class="kicker">About</p>
+    <h1>Helping plants grow happy.</h1>
+    <div class="cols">
+      <div class="story">
+        <p class="lead">
+          Talk Plant To Me started as a little app for my mom, an avid gardener who always wanted to know a bit
+          more about what she was growing.
+        </p>
+        <p>
+          I first built it in 2020 with React and the <a href="https://trefle.io">Trefle</a> plant API. This is the
+          2026 rebuild: faster pages, a fresh look, and the API token kept safely on the server.
+        </p>
+        <p>
+          Trefle collects data on hundreds of thousands of plants from sources like the USDA, Wikidata and the
+          Royal Botanic Gardens, Kew. Coverage varies a lot: well-loved garden plants have rich care sheets, while
+          obscure species might only have a name and a family.
+        </p>
+        <p><a class="btn" href="/">Start searching <span class="arrow">→</span></a></p>
+      </div>
+      <div class="panel">
+        <h2>Reading a care sheet</h2>
+        <dl>
+          <dt>☀️ Light</dt>
+          <dd>From deep shade (0) to full, blazing sun (10).</dd>
+          <dt>💧 Soil moisture</dt>
+          <dd>From desert-dry (0) to growing underwater (10).</dd>
+          <dt>🌫️ Air humidity</dt>
+          <dd>How much moisture it likes in the air around it. Ferns love a steamy bathroom.</dd>
+          <dt>🌡️ Temperature</dt>
+          <dd>The coldest and warmest it tolerates in the wild.</dd>
+          <dt>🧪 Soil pH</dt>
+          <dd>Below 7 is acidic, above 7 is alkaline. Most houseplants are happy around 6–7.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { padding-block: 4rem; }
+  .kicker { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); }
+  h1 { font-size: clamp(2.8rem, 5vw + 1rem, 5rem); color: var(--forest); max-width: 12ch; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; margin-top: 2rem; align-items: start; }
+  .lead { font-size: 1.3rem; }
+  .story a:not(.btn) { color: var(--moss); font-weight: 600; }
+  .panel { background: var(--paper); border-radius: var(--radius-md); padding: 2rem; }
+  .panel h2 { font-size: 1.8rem; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: 1rem; }
+  dd { margin: 0.15rem 0 0; color: var(--ink-soft); }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+</style>
